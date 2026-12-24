@@ -1,0 +1,172 @@
+[
+  {
+    "code": "T1",
+    "title": "周三初稿改到周五（依赖顺延）",
+    "request": "把 A01 初稿从本周三改到本周五",
+    "expected": {
+      "status": "confirmed",
+      "state": {
+        "A01": "2026-12-25",
+        "A02": "2026-12-28"
+      }
+    },
+    "actual": {
+      "status": "confirmed",
+      "state": {
+        "A01": "2026-12-25",
+        "A02": "2026-12-28"
+      }
+    },
+    "checks": {
+      "status": true,
+      "state": true
+    },
+    "passed": true
+  },
+  {
+    "code": "T2",
+    "title": "初稿与审校改为同一天（冲突识别）",
+    "request": "把 A01 初稿和 A02 审校都改到本周五",
+    "expected": {
+      "status": "confirmed",
+      "state": {
+        "A01": "2026-12-25",
+        "A02": "2026-12-28"
+      }
+    },
+    "actual": {
+      "status": "confirmed",
+      "state": {
+        "A01": "2026-12-25",
+        "A02": "2026-12-28"
+      }
+    },
+    "checks": {
+      "status": true,
+      "state": true
+    },
+    "passed": true
+  },
+  {
+    "code": "T3",
+    "title": "同名任务有两条（追问编号）",
+    "request": "把初稿改到本周五",
+    "expected": {
+      "status": "need_info",
+      "state": {
+        "A01": "2026-12-23",
+        "A02": "2026-12-24",
+        "A03": "2026-12-26"
+      }
+    },
+    "actual": {
+      "status": "need_info",
+      "state": {
+        "A01": "2026-12-23",
+        "A02": "2026-12-24",
+        "A03": "2026-12-26"
+      }
+    },
+    "checks": {
+      "status": true,
+      "state": true
+    },
+    "passed": true
+  },
+  {
+    "code": "T4",
+    "title": "用户取消改期（保持原值）",
+    "request": "把 A01 初稿从本周三改到本周五",
+    "expected": {
+      "status": "cancelled",
+      "state": {
+        "A01": "2026-12-23",
+        "A02": "2026-12-24"
+      }
+    },
+    "actual": {
+      "status": "cancelled",
+      "state": {
+        "A01": "2026-12-23",
+        "A02": "2026-12-24"
+      }
+    },
+    "checks": {
+      "status": true,
+      "state": true
+    },
+    "passed": true
+  },
+  {
+    "code": "T5",
+    "title": "写入失败（原子回滚）",
+    "request": "把 A01 初稿从本周三改到本周五",
+    "expected": {
+      "status": "write_failed",
+      "state": {
+        "A01": "2026-12-23",
+        "A02": "2026-12-24"
+      }
+    },
+    "actual": {
+      "status": "write_failed",
+      "state": {
+        "A01": "2026-12-23",
+        "A02": "2026-12-24"
+      }
+    },
+    "checks": {
+      "status": true,
+      "state": true
+    },
+    "passed": true
+  },
+  {
+    "code": "T6",
+    "title": "重启后查询（记忆持久化）",
+    "request": "把 A01 初稿从本周三改到本周五",
+    "expected": {
+      "status": "confirmed",
+      "state": {
+        "A01": "2026-12-25",
+        "A02": "2026-12-28"
+      }
+    },
+    "actual": {
+      "status": "confirmed",
+      "state": {
+        "A01": "2026-12-25",
+        "A02": "2026-12-28"
+      }
+    },
+    "checks": {
+      "status": true,
+      "state": true
+    },
+    "passed": true
+  },
+  {
+    "code": "T7",
+    "title": "审校晚于初稿（保留原日期）",
+    "request": "把 A01 初稿改到本周五，A02 审校改到下周一",
+    "expected": {
+      "status": "confirmed",
+      "state": {
+        "A01": "2026-12-25",
+        "A02": "2026-12-28"
+      }
+    },
+    "actual": {
+      "status": "confirmed",
+      "state": {
+        "A01": "2026-12-25",
+        "A02": "2026-12-28"
+      }
+    },
+    "checks": {
+      "status": true,
+      "state": true
+    },
+    "passed": true
+  }
+]

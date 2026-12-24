@@ -1,0 +1,10 @@
+{"time": "20:59:23", "stage": "接收请求", "request": "把 A01 初稿从本周三改到本周五", "llm_mode": "llm"}
+{"time": "20:59:24", "stage": "抽取意图", "mode": "llm", "model": "Qwen/Qwen2.5-7B-Instruct", "intent": {"intent": "reschedule", "targets": [{"target": "A01初稿", "new_due": "2026-12-25"}]}}
+{"time": "20:59:25", "stage": "ReAct决策", "mode": "llm", "thought": "需要获取A01初稿的当前信息以便进行改期建议", "tool": "query_tasks", "args": {}}
+{"time": "20:59:25", "stage": "ReAct观察", "tool": "query_tasks", "observation": {"tasks": [{"id": "A01", "title": "小林交初稿", "owner": "小林", "due": "2026-12-23", "deps": [], "status": "pending", "source": "模拟会议纪要"}, {"id": "A02", "title": "小周审校", "owner": "小周", "due": "2026-12-24", "deps": ["A01"], "status": "pending", "source": "模拟会议纪要"}], "count": 2}}
+{"time": "20:59:27", "stage": "ReAct决策", "mode": "llm", "thought": "需要检查变更请求与依赖约束，计算可行日期", "tool": "check_schedule", "args": {}}
+{"time": "20:59:27", "stage": "ReAct观察", "tool": "check_schedule", "observation": {"status": "pending_confirmation", "updates": {"A01": "2026-12-25", "A02": "2026-12-28"}, "expected": {"A01": "2026-12-23", "A02": "2026-12-24"}, "before": {"A01": "2026-12-23", "A02": "2026-12-24"}, "conflicts": ["A02（小周审校）原定 2026-12-24 不晚于前置任务 A01 的 2026-12-25；按“后续任务安排在前置任务后的下一工作日”，建议改为 2026-12-28"], "reasons": ["A01 期限由 2026-12-23 调整为 2026-12-25", "A02 顺延至 2026-12-28（依赖 A01）"]}}
+{"time": "20:59:28", "stage": "ReAct决策", "mode": "llm", "thought": "需要向用户展示变更提案并等待确认", "tool": "propose_change", "args": {}}
+{"time": "20:59:28", "stage": "ReAct观察", "tool": "propose_change", "observation": {"updates": {"A01": "2026-12-25", "A02": "2026-12-28"}, "conflicts": ["A02（小周审校）原定 2026-12-24 不晚于前置任务 A01 的 2026-12-25；按“后续任务安排在前置任务后的下一工作日”，建议改为 2026-12-28"], "message": "等待用户确认，当前任务表尚未修改"}}
+{"time": "20:59:28", "stage": "写入失败", "error": "注入的写入故障：目标文件替换前中断", "state": {"A01": "2026-12-23", "A02": "2026-12-24"}}
+{"time": "20:59:28", "stage": "用例断言", "expected": {"status": "write_failed", "state": {"A01": "2026-12-23", "A02": "2026-12-24"}}, "actual": {"status": "write_failed", "state": {"A01": "2026-12-23", "A02": "2026-12-24"}}, "checks": {"status": true, "state": true}, "passed": true}

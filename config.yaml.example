@@ -1,0 +1,9 @@
+# 复制为 config.yaml 后填写本机密钥；请勿提交 config.yaml 到仓库
+llm_base_url: https://api.siliconflow.cn/v1
+llm_model: Qwen/Qwen2.5-7B-Instruct
+llm_api_key: ""
+llm_temperature: 0
+llm_timeout: 30
+reference_date: 2026-12-22
+state_file: data/tasks.json
+trace_dir: docs/traces
